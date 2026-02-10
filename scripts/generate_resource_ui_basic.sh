@@ -19,8 +19,10 @@ ui_delete_modal_path="$ui_dir/delete-modal.tsx"
 ui_form_path="$ui_dir/form.tsx"
 ui_resource_renderer_path="$ui_dir/resource-renderer.tsx"
 
-action_filepath="$PWD/app/lib/actions.ts"
-data_filepath="$PWD/app/lib/data.ts"
+lib_dir="$PWD/app/lib/$resource_dir"
+lib_actions_path="$lib_dir/actions.ts"
+lib_data_path="$lib_dir/data.ts"
+lib_definitions_path="$lib_dir/definitions.ts"
 
 # ===== APP =====
 
@@ -235,8 +237,102 @@ export default function DeleteModal(props: {
     </Modal>
   );
 }
-
 """
 
 echo "$ui_delete_modal_template" > "$ui_delete_modal_path"
 echo "File '$ui_delete_modal_path' generated successfully."
+
+# ===== UI_FORM =====
+
+if [[ -f "$ui_form_path" ]]; then
+  read -p "File already exists. Overwrite? (y/N): " answer
+  if [[ "$answer" != "y" ]]; then
+    exit 1
+  fi
+fi
+
+echo "Generating $ui_form_path ..."
+
+# Define file template content
+ui_form_template="""
+// TO-DO
+"""
+
+echo "$ui_form_template" > "$ui_form_path"
+echo "File '$ui_form_path' generated successfully."
+
+# ===== UI_RESOURCE_RENDERER =====
+
+if [[ -f "$ui_resource_renderer_path" ]]; then
+  read -p "File already exists. Overwrite? (y/N): " answer
+  if [[ "$answer" != "y" ]]; then
+    exit 1
+  fi
+fi
+
+echo "Generating $ui_resource_renderer_path ..."
+
+# Define file template content
+ui_resource_renderer_template="""
+// TO-DO
+"""
+
+echo "$ui_resource_renderer_template" > "$ui_resource_renderer_path"
+echo "File '$ui_resource_renderer_path' generated successfully."
+
+# ===== LIB_ACTIONS =====
+
+if [[ -f "$lib_actions_path" ]]; then
+  read -p "File already exists. Overwrite? (y/N): " answer
+  if [[ "$answer" != "y" ]]; then
+    exit 1
+  fi
+fi
+
+echo "Generating $lib_actions_path ..."
+
+# Define file template content
+lib_actions_template="""
+// TO-DO
+"""
+
+echo "$lib_actions_template" > "$lib_actions_path"
+echo "File '$lib_actions_path' generated successfully."
+
+# ===== LIB_DATA =====
+
+if [[ -f "$lib_data_path" ]]; then
+  read -p "File already exists. Overwrite? (y/N): " answer
+  if [[ "$answer" != "y" ]]; then
+    exit 1
+  fi
+fi
+
+echo "Generating $lib_data_path ..."
+
+# Define file template content
+lib_data_template="""
+// TO-DO
+"""
+
+echo "$lib_data_template" > "$lib_data_path"
+echo "File '$lib_data_path' generated successfully."
+
+# ===== LIB_DEFINITIONS =====
+
+if [[ -f "$lib_definitions_path" ]]; then
+  read -p "File already exists. Overwrite? (y/N): " answer
+  if [[ "$answer" != "y" ]]; then
+    exit 1
+  fi
+fi
+
+echo "Generating $lib_definitions_path ..."
+
+# Define file template content
+lib_definitions_template="""
+// TO-DO
+"""
+
+echo "$lib_definitions_template" > "$lib_definitions_path"
+echo "File '$lib_definitions_path' generated successfully."
